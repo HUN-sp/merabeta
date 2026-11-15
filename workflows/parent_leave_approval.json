@@ -1,0 +1,280 @@
+{
+  "workflow_id": "parent_leave_approval",
+  "title_line": "parent_leave.title",
+  "finish_line": "parent_leave.finish",
+  "screens": {
+    "home": {
+      "id": "home",
+      "title": "Home",
+      "elements": [
+        {
+          "id": "app_phone",
+          "kind": "app_icon",
+          "label": "Phone",
+          "decoy": true
+        },
+        {
+          "id": "app_chat",
+          "kind": "app_icon",
+          "label": "Chatty",
+          "decoy": true
+        },
+        {
+          "id": "app_messages",
+          "kind": "app_icon",
+          "label": "Messages"
+        },
+        {
+          "id": "app_camera",
+          "kind": "app_icon",
+          "label": "Camera",
+          "decoy": true
+        },
+        {
+          "id": "app_mail",
+          "kind": "app_icon",
+          "label": "Mail",
+          "decoy": true
+        },
+        {
+          "id": "app_gallery",
+          "kind": "app_icon",
+          "label": "Gallery",
+          "decoy": true
+        },
+        {
+          "id": "app_bank",
+          "kind": "app_icon",
+          "label": "Demo Bank",
+          "decoy": true
+        },
+        {
+          "id": "app_clock",
+          "kind": "app_icon",
+          "label": "Clock",
+          "decoy": true
+        }
+      ]
+    },
+    "messages_list": {
+      "id": "messages_list",
+      "title": "Messages",
+      "elements": [
+        {
+          "id": "thread_bank",
+          "kind": "list_item",
+          "label": "SYN-BANK: Statement ready",
+          "decoy": true
+        },
+        {
+          "id": "thread_college",
+          "kind": "list_item",
+          "label": "SST-COLLEGE: Parent leave approval needed"
+        },
+        {
+          "id": "thread_offers",
+          "kind": "list_item",
+          "label": "SYN-SHOP: Big sale today",
+          "decoy": true
+        }
+      ]
+    },
+    "sms_thread": {
+      "id": "sms_thread",
+      "title": "SST-COLLEGE",
+      "elements": [
+        {
+          "id": "sms_body",
+          "kind": "text",
+          "label": "Leave request for Roll No SST-SYN-2026 (synthetic). Parent approval needed."
+        },
+        {
+          "id": "link_approval",
+          "kind": "link",
+          "label": "https://leave.sst-syn.example/approve"
+        },
+        {
+          "id": "btn_back",
+          "kind": "button",
+          "label": "Back",
+          "decoy": true
+        }
+      ]
+    },
+    "approval_page": {
+      "id": "approval_page",
+      "title": "Parent Leave Approval",
+      "elements": [
+        {
+          "id": "approval_summary",
+          "kind": "text",
+          "label": "Student Roll No SST-SYN-2026 requests leave. Please approve or decline."
+        },
+        {
+          "id": "btn_decline",
+          "kind": "button",
+          "label": "Decline",
+          "decoy": true
+        },
+        {
+          "id": "btn_approve",
+          "kind": "button",
+          "label": "Approve"
+        }
+      ]
+    },
+    "otp_screen": {
+      "id": "otp_screen",
+      "title": "Verify OTP",
+      "elements": [
+        {
+          "id": "otp_notice",
+          "kind": "banner",
+          "label": "SST-COLLEGE: OTP 482916 for leave approval (synthetic demo code). Never share it."
+        },
+        {
+          "id": "otp_field",
+          "kind": "input",
+          "label": "Enter 6-digit OTP",
+          "secret": true
+        },
+        {
+          "id": "btn_verify",
+          "kind": "button",
+          "label": "Verify"
+        },
+        {
+          "id": "btn_resend",
+          "kind": "button",
+          "label": "Resend OTP",
+          "decoy": true
+        }
+      ]
+    }
+  },
+  "done_screen": {
+    "id": "done",
+    "title": "Approved",
+    "elements": [
+      {
+        "id": "done_message",
+        "kind": "text",
+        "label": "Leave approved. Thank you."
+      }
+    ]
+  },
+  "real_setup": {
+    "sms_template": "SST-COLLEGE: Parent leave approval needed for Roll No SST-SYN-2026 (synthetic demo). Open: {leave_url}"
+  },
+  "steps": [
+    {
+      "id": "open_messages",
+      "screen": "home",
+      "target": "app_messages",
+      "real": {
+        "find": [
+          "=Messages",
+          "Messages"
+        ],
+        "done_when": [
+          "Search conversations",
+          "Start chat"
+        ]
+      },
+      "lines": {
+        "intro": "parent_leave.open_messages.intro",
+        "help": "parent_leave.open_messages.help",
+        "simple": "parent_leave.open_messages.simple",
+        "done": "parent_leave.open_messages.done",
+        "target": "parent_leave.open_messages.target"
+      }
+    },
+    {
+      "id": "open_sms",
+      "screen": "messages_list",
+      "target": "thread_college",
+      "real": {
+        "find": [
+          "Parent leave approval"
+        ]
+      },
+      "lines": {
+        "intro": "parent_leave.open_sms.intro",
+        "help": "parent_leave.open_sms.help",
+        "simple": "parent_leave.open_sms.simple",
+        "done": "parent_leave.open_sms.done",
+        "target": "parent_leave.open_sms.target"
+      }
+    },
+    {
+      "id": "tap_link",
+      "screen": "sms_thread",
+      "target": "link_approval",
+      "real": {
+        "find": [
+          "/leave"
+        ],
+        "done_when": [
+          "Please approve or decline"
+        ]
+      },
+      "lines": {
+        "intro": "parent_leave.tap_link.intro",
+        "help": "parent_leave.tap_link.help",
+        "simple": "parent_leave.tap_link.simple",
+        "done": "parent_leave.tap_link.done",
+        "target": "parent_leave.tap_link.target"
+      }
+    },
+    {
+      "id": "tap_approve",
+      "screen": "approval_page",
+      "target": "btn_approve",
+      "real": {
+        "find": [
+          "=Approve"
+        ],
+        "done_when": [
+          "Verify OTP"
+        ]
+      },
+      "lines": {
+        "intro": "parent_leave.tap_approve.intro",
+        "help": "parent_leave.tap_approve.help",
+        "simple": "parent_leave.tap_approve.simple",
+        "done": "parent_leave.tap_approve.done",
+        "target": "parent_leave.tap_approve.target"
+      }
+    },
+    {
+      "id": "enter_otp",
+      "screen": "otp_screen",
+      "target": "btn_verify",
+      "allow_taps": [
+        "otp_field",
+        "otp_notice"
+      ],
+      "high_risk": true,
+      "real": {
+        "find": [
+          "=Verify"
+        ],
+        "done_when": [
+          "Leave approved"
+        ],
+        "allow": {
+          "otp_field": [
+            "class:EditText"
+          ]
+        }
+      },
+      "lines": {
+        "intro": "parent_leave.enter_otp.intro",
+        "help": "parent_leave.enter_otp.help",
+        "simple": "parent_leave.enter_otp.simple",
+        "done": "parent_leave.enter_otp.done",
+        "target": "parent_leave.enter_otp.target"
+      }
+    }
+  ]
+}

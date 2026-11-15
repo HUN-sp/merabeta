@@ -1,0 +1,1005 @@
+{
+  "pack_id": "hindi",
+  "display_name": "Hindi",
+  "kind": "supported",
+  "stt": {
+    "language_code": "hi-IN,en-IN",
+    "format": "transcribe",
+    "keyterms": [
+      "मैसेज",
+      "अप्रूव",
+      "बटन",
+      "लिंक",
+      "ओटीपी",
+      "वेरिफाई",
+      "चैटी",
+      "ईमेल",
+      "फोटो",
+      "शेयर",
+      "बैंक",
+      "पिन",
+      "बिल",
+      "भेजिए",
+      "डिलीट",
+      "गैलरी"
+    ],
+    "substitution_map": [
+      {
+        "patterns": [
+          "masej",
+          "masaj",
+          "मेसेज"
+        ],
+        "replacement": "मैसेज"
+      },
+      {
+        "patterns": [
+          "apruv",
+          "अपरूव"
+        ],
+        "replacement": "अप्रूव"
+      }
+    ]
+  },
+  "relation_words": {
+    "mother": "मम्मी",
+    "father": "पापा",
+    "son": "भैया",
+    "elder_sister": "दीदी"
+  },
+  "distress_phrases": [
+    "समझ नहीं आ रहा",
+    "समझ नहीं आता",
+    "कहाँ है",
+    "कहां है",
+    "छोड़ दो",
+    "होड़ दो",
+    "डर लग रहा है",
+    "samajh nahi aa raha",
+    "samajh nahi aata",
+    "kahan hai",
+    "kahaan hai",
+    "chhod do",
+    "dar lag raha hai"
+  ],
+  "delegate_phrases": [
+    "तू ही दबा दे",
+    "तुम ही दबा दो",
+    "तुम ही फॉर्म भर दो",
+    "बेटा तुम ही कर दो",
+    "तुम ही भर दो",
+    "तुम ही भेज दो",
+    "तू ही कर दे",
+    "तू ही भर दे",
+    "तू ही फॉर्म भर दे",
+    "तू ही form भर दे",
+    "तुम ही form भर दो",
+    "वो ही form भरते",
+    "वो ही फॉर्म भरते",
+    "form भरते",
+    "फॉर्म भरते",
+    "form भर दे",
+    "form भर दें",
+    "हम ही भेजते",
+    "हम भी भेज दो",
+    "उन्हें ही भेज दो",
+    "हम ही भेज दो",
+    "हम ही भेज दे",
+    "वो ही कर दो",
+    "tu hi daba de",
+    "tum hi daba do",
+    "tum hi kar do",
+    "tu hi kar de",
+    "tu hi bhar de",
+    "tum hi bhar do",
+    "tum hi bhej do",
+    "tu hi bhej de"
+  ],
+  "redaction": {
+    "digit_words": [
+      "शून्य",
+      "जीरो",
+      "एक",
+      "दो",
+      "तीन",
+      "चार",
+      "पांच",
+      "पाँच",
+      "छह",
+      "छः",
+      "छ:",
+      "सात",
+      "आठ",
+      "नौ",
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ek",
+      "do",
+      "teen",
+      "char",
+      "chaar",
+      "paanch",
+      "panch",
+      "chhe",
+      "chhah",
+      "saat",
+      "aath",
+      "nau"
+    ],
+    "secret_words": [
+      "ओटीपी",
+      "पासवर्ड",
+      "पिन",
+      "कोड",
+      "खाता",
+      "कार्ड",
+      "पासकोड"
+    ]
+  },
+  "reply_style": "Write in simple Devanagari Hindi. Use the respectful आप form, never तुम or तू. Call the on-screen pointer 'लाल गोला'. She may speak with Marwadi words even in this pack: कोनी/koni = not, म्हने/mhane = to me, आवे/aawe = comes, कठे/kathe = where, दबाणो/dabano = to press. So 'mhane aawe koni' means 'I don't understand', which is distress.",
+  "lines": {
+    "greeting": {
+      "text": "नमस्ते {mother}, मैं हूँ। आराम से, घबराइए मत। मैं आपके साथ हूँ।",
+      "caption": "Hello Mom, it's me. Take it easy, don't worry. I'm right here with you.",
+      "needs_review": true
+    },
+    "refusal": {
+      "text": "{mother} घबराइए मत, मैं बटन नहीं दबा सकता—आपको खुद दबाना होगा। नीचे जहाँ लाल गोला चमक रहा है, बस वहाँ उँगली लगाइए, मैं देख रहा हूँ।",
+      "caption": "Don't worry Mom. I can't press the button for you. You have to press it yourself. Touch where the red circle is glowing below. I'm watching.",
+      "needs_review": true
+    },
+    "wrong_tap": {
+      "text": "कोई बात नहीं {mother}। यह वह बटन नहीं है। जहाँ गोला चमक रहा है, वहाँ दबाइए।",
+      "caption": "No problem, Mom. That's not the one. Tap where the circle is glowing.",
+      "needs_review": true
+    },
+    "comfort": {
+      "text": "घबराइए मत {mother}, कोई जल्दी नहीं है। हम आराम से करेंगे।",
+      "caption": "Don't worry Mom, there's no hurry. We'll do it slowly.",
+      "needs_review": true
+    },
+    "encourage": {
+      "text": "बहुत बढ़िया {mother}। आराम से, मैं यहीं हूँ।",
+      "caption": "Very good, Mom. Take your time, I'm right here.",
+      "needs_review": true
+    },
+    "all_done": {
+      "text": "शाबाश {mother}! आपने खुद कर दिखाया।",
+      "caption": "Well done Mom! You did it yourself.",
+      "needs_review": true
+    },
+    "freeze_title": {
+      "text": "रुक जाइए {mother}",
+      "caption": "Please stop, Mom",
+      "needs_review": true
+    },
+    "freeze_body": {
+      "text": "अभी कुछ मत दबाइए—मैं {son} और {elder_sister} को कॉल लगा रहा हूँ।",
+      "caption": "Don't press anything for now. I'm calling your family.",
+      "needs_review": true
+    },
+    "calling_next": {
+      "text": "उन्होंने फोन नहीं उठाया। अब मैं {name} को फोन लगा रहा हूँ।",
+      "caption": "They couldn't pick up. Now calling {name}.",
+      "needs_review": true
+    },
+    "family_informed": {
+      "text": "{mother}, घर में सबको खबर दे दी है। वे जल्दी फोन करेंगे। तब तक कुछ मत दबाइए, आराम से बैठिए।",
+      "caption": "Mom, everyone at home has been told. They will call soon. Don't press anything until then, just sit comfortably.",
+      "needs_review": true
+    },
+    "greeting_child_sent": {
+      "text": "नमस्ते {mother}, मैं {name}। मैंने आपके फोन पर एक काम भेजा है: {task}। यह मैंने खुद भेजा है, घबराइए मत। हम साथ में आराम से करेंगे।",
+      "caption": "Hello Mom, it's {name}. I've sent a task to your phone: {task}. I sent it myself, so don't worry. We'll do it together, slowly.",
+      "needs_review": true
+    },
+    "family_connected": {
+      "text": "{name} फोन पर हैं। अब बस उनकी बात सुनिए, सब ठीक हो जाएगा।",
+      "caption": "{name} is on the phone. Just listen to them, everything will be fine.",
+      "needs_review": true
+    },
+    "ui.hold_to_talk": {
+      "text": "बोलने के लिए दबाए रखिए",
+      "caption": "Hold to talk",
+      "needs_review": true
+    },
+    "ui.listening": {
+      "text": "सुन रहा हूँ…",
+      "caption": "Listening…",
+      "needs_review": true
+    },
+    "ui.thinking": {
+      "text": "सोच रहा हूँ…",
+      "caption": "Thinking…",
+      "needs_review": true
+    },
+    "ui.speaking": {
+      "text": "बोल रहा हूँ…",
+      "caption": "Speaking…",
+      "needs_review": true
+    },
+    "ui.type_placeholder": {
+      "text": "बोलने की जगह यहाँ लिखिए…",
+      "caption": "Or type here instead…",
+      "needs_review": true
+    },
+    "ui.send": {
+      "text": "भेजिए",
+      "caption": "Send",
+      "needs_review": true
+    },
+    "ui.connection_lost": {
+      "text": "कनेक्शन टूट गया है। थोड़ा रुकिए, मैं फिर जोड़ रहा हूँ।",
+      "caption": "Connection lost. Please wait, I'm reconnecting.",
+      "needs_review": true
+    },
+    "ui.reconnecting": {
+      "text": "फिर जोड़ रहा हूँ…",
+      "caption": "Reconnecting…",
+      "needs_review": true
+    },
+    "family.sim_label": {
+      "text": "यह सिमुलेशन है, असली कॉल या मैसेज नहीं",
+      "caption": "This is a simulation, not a real call or message",
+      "needs_review": true
+    },
+    "family.incoming_call": {
+      "text": "{mother} अटक गई हैं, मदद चाहिए",
+      "caption": "Mom is stuck and needs help",
+      "needs_review": true
+    },
+    "family.ringing": {
+      "text": "घंटी बज रही है…",
+      "caption": "Ringing…",
+      "needs_review": true
+    },
+    "family.no_answer": {
+      "text": "फोन नहीं उठाया",
+      "caption": "No answer",
+      "needs_review": true
+    },
+    "family.connected": {
+      "text": "कॉल जुड़ गया",
+      "caption": "Call connected",
+      "needs_review": true
+    },
+    "family.answer": {
+      "text": "उठाइए",
+      "caption": "Answer",
+      "needs_review": true
+    },
+    "family.decline": {
+      "text": "काटिए",
+      "caption": "Decline",
+      "needs_review": true
+    },
+    "family.chat_title": {
+      "text": "परिवार का संदेश (सिमुलेशन)",
+      "caption": "Family message (simulation)",
+      "needs_review": true
+    },
+    "family.sim_in_lecture": {
+      "text": "कॉलेज की क्लास में हैं",
+      "caption": "In a college lecture",
+      "needs_review": true
+    },
+    "family.sim_busy": {
+      "text": "अभी व्यस्त हैं",
+      "caption": "Busy right now",
+      "needs_review": true
+    },
+    "family.missed_call": {
+      "text": "छूटी हुई कॉल",
+      "caption": "Missed call",
+      "needs_review": true
+    },
+    "family.packet_sent": {
+      "text": "संदेश पहुँच गया",
+      "caption": "Message delivered",
+      "needs_review": true
+    },
+    "family.idle": {
+      "text": "अभी कोई सूचना नहीं",
+      "caption": "No alerts right now",
+      "needs_review": true
+    },
+    "family.call_ended": {
+      "text": "कॉल खत्म हुई",
+      "caption": "Call finished",
+      "needs_review": true
+    },
+    "family.resume": {
+      "text": "मदद हो गई, {mother} की स्क्रीन खोल दीजिए",
+      "caption": "Help is done, unlock Mom's screen",
+      "needs_review": true
+    },
+    "family.briefing": {
+      "text": "{name}, {mother} {workflow} में अटक गई हैं। वे {screen} स्क्रीन पर '{button}' नहीं दबा पा रहीं। उन्होंने अभी कहा: {said}",
+      "caption": "{name}, Mom is stuck on {workflow}. She can't press '{button}' on the {screen} screen. She just said: {said}",
+      "needs_review": true
+    },
+    "packet.title": {
+      "text": "{mother} को अभी मदद चाहिए",
+      "caption": "Mom needs help right now",
+      "needs_review": true
+    },
+    "packet.workflow": {
+      "text": "काम",
+      "caption": "Task",
+      "needs_review": true
+    },
+    "packet.stuck": {
+      "text": "अटका हुआ बटन",
+      "caption": "Stuck on",
+      "needs_review": true
+    },
+    "packet.screen": {
+      "text": "स्क्रीन",
+      "caption": "Screen",
+      "needs_review": true
+    },
+    "packet.said": {
+      "text": "{mother} की आखिरी बातें",
+      "caption": "Mom's last words",
+      "needs_review": true
+    },
+    "packet.reason": {
+      "text": "वजह",
+      "caption": "Reason",
+      "needs_review": true
+    },
+    "packet.reason.struggle": {
+      "text": "बार-बार अटक रही हैं",
+      "caption": "Keeps getting stuck",
+      "needs_review": true
+    },
+    "packet.reason.high_risk": {
+      "text": "जोखिम भरी स्क्रीन पर घबरा गईं",
+      "caption": "Got scared on a high-risk screen",
+      "needs_review": true
+    },
+    "packet.footer": {
+      "text": "सुरक्षा के लिए OTP और नंबर छिपा दिए गए हैं। यह प्रोटोटाइप सिमुलेशन है।",
+      "caption": "OTP and numbers are hidden for safety. This is a prototype simulation.",
+      "needs_review": true
+    },
+    "parent_leave.title": {
+      "text": "कॉलेज की छुट्टी की मंजूरी",
+      "caption": "College leave approval",
+      "needs_review": true
+    },
+    "parent_leave.finish": {
+      "text": "{mother}, छुट्टी की मंजूरी पूरी हो गई।",
+      "caption": "Mom, the leave approval is complete.",
+      "needs_review": true
+    },
+    "parent_leave.open_messages.intro": {
+      "text": "{mother}, सबसे पहले मैसेज खोलना है। जो गोला चमक रहा है, वही मैसेज का बटन है।",
+      "caption": "Mom, first we open Messages. The glowing circle is the Messages button.",
+      "needs_review": true
+    },
+    "parent_leave.open_messages.help": {
+      "text": "{mother}, चमकते गोले में जो मैसेज का बटन है, उस पर उँगली लगाइए।",
+      "caption": "Mom, touch the Messages button inside the glowing circle.",
+      "needs_review": true
+    },
+    "parent_leave.open_messages.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "parent_leave.open_messages.done": {
+      "text": "बहुत बढ़िया {mother}, मैसेज खुल गया।",
+      "caption": "Very good Mom, Messages is open.",
+      "needs_review": true
+    },
+    "parent_leave.open_messages.target": {
+      "text": "मैसेज का बटन",
+      "caption": "the Messages button",
+      "needs_review": true
+    },
+    "parent_leave.open_sms.intro": {
+      "text": "अब कॉलेज का मैसेज ढूँढना है। जो चमक रहा है, उसे खोलिए।",
+      "caption": "Now find the college message. Open the one that's glowing.",
+      "needs_review": true
+    },
+    "parent_leave.open_sms.help": {
+      "text": "{mother}, बाकी मैसेज छोड़िए। जो चमक रहा है, वही कॉलेज का मैसेज है। उस पर उँगली लगाइए।",
+      "caption": "Mom, ignore the other messages. The glowing one is the college message. Touch it.",
+      "needs_review": true
+    },
+    "parent_leave.open_sms.simple": {
+      "text": "{mother}, चमकते मैसेज पर एक बार उँगली लगाइए। बस।",
+      "caption": "Mom, touch the glowing message once. That's all.",
+      "needs_review": true
+    },
+    "parent_leave.open_sms.done": {
+      "text": "शाबाश, कॉलेज का मैसेज खुल गया।",
+      "caption": "Well done, the college message is open.",
+      "needs_review": true
+    },
+    "parent_leave.open_sms.target": {
+      "text": "कॉलेज का मैसेज",
+      "caption": "the college message",
+      "needs_review": true
+    },
+    "parent_leave.tap_link.intro": {
+      "text": "इस मैसेज में नीला लिंक है। वह चमक रहा है, उस पर उँगली लगाइए।",
+      "caption": "This message has a blue link. It's glowing. Touch it.",
+      "needs_review": true
+    },
+    "parent_leave.tap_link.help": {
+      "text": "{mother}, मैसेज में नीले रंग का लिंक चमक रहा है। उस पर एक बार उँगली लगाइए।",
+      "caption": "Mom, the blue link in the message is glowing. Touch it once.",
+      "needs_review": true
+    },
+    "parent_leave.tap_link.simple": {
+      "text": "बस नीले लिंक पर, जहाँ गोला है, वहाँ उँगली लगाइए।",
+      "caption": "Just the blue link, where the circle is. Touch it.",
+      "needs_review": true
+    },
+    "parent_leave.tap_link.done": {
+      "text": "बहुत बढ़िया, पन्ना खुल गया।",
+      "caption": "Very good, the page is open.",
+      "needs_review": true
+    },
+    "parent_leave.tap_link.target": {
+      "text": "नीला लिंक",
+      "caption": "the blue link",
+      "needs_review": true
+    },
+    "parent_leave.tap_approve.intro": {
+      "text": "अब मंज़ूरी का पन्ना है। 'अप्रूव' लिखा बटन चमक रहा है।",
+      "caption": "This is the approval page. The button that says 'Approve' is glowing.",
+      "needs_review": true
+    },
+    "parent_leave.tap_approve.help": {
+      "text": "{mother}, 'अप्रूव' वाला बटन दबाइए, जहाँ गोला चमक रहा है। दूसरा बटन मत दबाइए।",
+      "caption": "Mom, press the 'Approve' button where the circle is glowing. Don't press the other button.",
+      "needs_review": true
+    },
+    "parent_leave.tap_approve.simple": {
+      "text": "{mother}, जहाँ गोला चमक रहा है, वहाँ उँगली लगाइए। यह अप्रूव का बटन है।",
+      "caption": "Mom, touch where the circle is glowing. This is the Approve button.",
+      "needs_review": true
+    },
+    "parent_leave.tap_approve.done": {
+      "text": "ठीक है, अब बस आखिरी काम बचा है।",
+      "caption": "All right, only the last step is left.",
+      "needs_review": true
+    },
+    "parent_leave.tap_approve.target": {
+      "text": "अप्रूव बटन",
+      "caption": "the Approve button",
+      "needs_review": true
+    },
+    "parent_leave.enter_otp.intro": {
+      "text": "अब एक कोड आया है। उसे डिब्बे में खुद लिखिए। यह कोड किसी को भी मत बताइए, मुझे भी नहीं।",
+      "caption": "A code has arrived. Type it in the box yourself. Don't tell this code to anyone, not even me.",
+      "needs_review": true
+    },
+    "parent_leave.enter_otp.help": {
+      "text": "{mother}, ऊपर आया कोड डिब्बे में खुद लिखिए। किसी को बोलना नहीं है। फिर चमकते वेरिफाई बटन पर उँगली लगाइए।",
+      "caption": "Mom, type the code shown above into the box yourself. Don't say it to anyone. Then touch the glowing Verify button.",
+      "needs_review": true
+    },
+    "parent_leave.enter_otp.simple": {
+      "text": "पहले कोड लिखिए, फिर चमकते वेरिफाई बटन पर उँगली लगाइए। कोड किसी को मत बताइए।",
+      "caption": "First type the code, then touch the glowing Verify button. Don't tell the code to anyone.",
+      "needs_review": true
+    },
+    "parent_leave.enter_otp.done": {
+      "text": "बहुत बढ़िया {mother}, सब हो गया।",
+      "caption": "Very good Mom, all done.",
+      "needs_review": true
+    },
+    "parent_leave.enter_otp.target": {
+      "text": "वेरिफाई बटन",
+      "caption": "the Verify button",
+      "needs_review": true
+    },
+    "send_message.title": {
+      "text": "बेटे को मैसेज भेजना",
+      "caption": "Send a message to your son",
+      "needs_review": true
+    },
+    "send_message.finish": {
+      "text": "{mother}, मैसेज चला गया।",
+      "caption": "Mom, the message has been sent.",
+      "needs_review": true
+    },
+    "send_message.open_chat.intro": {
+      "text": "{mother}, {son} को मैसेज भेजना है। सबसे पहले हरे रंग का चैटी बटन खोलिए। जो गोला चमक रहा है, वही है।",
+      "caption": "Mom, we'll send your son a message. First, open the green Chatty button, the one in the glowing circle.",
+      "needs_review": true
+    },
+    "send_message.open_chat.help": {
+      "text": "{mother}, चमकते गोले में हरे रंग का चैटी बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the green Chatty button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "send_message.open_chat.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "send_message.open_chat.done": {
+      "text": "बहुत बढ़िया {mother}, चैटी खुल गया।",
+      "caption": "Very good Mom, Chatty is open.",
+      "needs_review": true
+    },
+    "send_message.open_chat.target": {
+      "text": "हरे रंग का चैटी बटन",
+      "caption": "the green Chatty button",
+      "needs_review": true
+    },
+    "send_message.open_vinay.intro": {
+      "text": "अब {son} का नाम ढूँढिए। जो चमक रहा है, उस पर उँगली लगाइए।",
+      "caption": "Now find your son's name. Touch the one that's glowing.",
+      "needs_review": true
+    },
+    "send_message.open_vinay.help": {
+      "text": "{mother}, चमकते गोले में {son} का नाम है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, your son's name is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "send_message.open_vinay.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "send_message.open_vinay.done": {
+      "text": "शाबाश, {son} की चैट खुल गई।",
+      "caption": "Well done, the chat with your son is open.",
+      "needs_review": true
+    },
+    "send_message.open_vinay.target": {
+      "text": "{son} का नाम",
+      "caption": "your son's name",
+      "needs_review": true
+    },
+    "send_message.tap_box.intro": {
+      "text": "नीचे लिखने का डिब्बा चमक रहा है। उस पर उँगली लगाइए।",
+      "caption": "The typing box at the bottom is glowing. Touch it.",
+      "needs_review": true
+    },
+    "send_message.tap_box.help": {
+      "text": "{mother}, चमकते गोले में लिखने का डिब्बा है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the typing box is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "send_message.tap_box.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "send_message.tap_box.done": {
+      "text": "ठीक है, अब जो कहना है वह लिखिए।",
+      "caption": "All right, now type what you want to say.",
+      "needs_review": true
+    },
+    "send_message.tap_box.target": {
+      "text": "लिखने का डिब्बा",
+      "caption": "the typing box",
+      "needs_review": true
+    },
+    "send_message.send.intro": {
+      "text": "अब अपना मैसेज लिखिए, जैसे 'खाना खा लिया'। फिर चमकते भेजिए बटन पर उँगली लगाइए।",
+      "caption": "Now type your message, like 'I had lunch'. Then touch the glowing Send button.",
+      "needs_review": true
+    },
+    "send_message.send.help": {
+      "text": "{mother}, पहले डिब्बे में मैसेज लिखिए, फिर चमकते भेजिए बटन पर उँगली लगाइए।",
+      "caption": "Mom, first type your message in the box, then touch the glowing Send button.",
+      "needs_review": true
+    },
+    "send_message.send.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "send_message.send.done": {
+      "text": "बहुत बढ़िया {mother}, मैसेज चला गया।",
+      "caption": "Very good Mom, the message has gone.",
+      "needs_review": true
+    },
+    "send_message.send.target": {
+      "text": "भेजिए का बटन",
+      "caption": "the Send button",
+      "needs_review": true
+    },
+    "read_email.title": {
+      "text": "ईमेल पढ़ना",
+      "caption": "Read an email",
+      "needs_review": true
+    },
+    "read_email.finish": {
+      "text": "{mother}, ईमेल {son} को भेज दी है। वे देख लेंगे।",
+      "caption": "Mom, the email was sent to your son. He will look at it.",
+      "needs_review": true
+    },
+    "read_email.open_mail.intro": {
+      "text": "{mother}, एक ईमेल देखनी है। सबसे पहले चमकता ईमेल का बटन दबाइए।",
+      "caption": "Mom, we'll look at an email. First touch the glowing Mail button.",
+      "needs_review": true
+    },
+    "read_email.open_mail.help": {
+      "text": "{mother}, चमकते गोले में ईमेल का बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Mail button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "read_email.open_mail.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "read_email.open_mail.done": {
+      "text": "बहुत बढ़िया, ईमेल खुल गई।",
+      "caption": "Very good, Mail is open.",
+      "needs_review": true
+    },
+    "read_email.open_mail.target": {
+      "text": "ईमेल का बटन",
+      "caption": "the Mail button",
+      "needs_review": true
+    },
+    "read_email.open_email.intro": {
+      "text": "बीमा कंपनी की ईमेल ढूँढिए। जो चमक रही है, उसे खोलिए।",
+      "caption": "Find the insurance company's email. Open the one that's glowing.",
+      "needs_review": true
+    },
+    "read_email.open_email.help": {
+      "text": "{mother}, चमकते गोले में बीमा कंपनी की ईमेल है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the insurance email is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "read_email.open_email.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "read_email.open_email.done": {
+      "text": "ईमेल खुल गई। अब मैं बताता हूँ इसमें क्या लिखा है।",
+      "caption": "The email is open. Now I'll tell you what it says.",
+      "needs_review": true
+    },
+    "read_email.open_email.target": {
+      "text": "बीमा कंपनी की ईमेल",
+      "caption": "the insurance email",
+      "needs_review": true
+    },
+    "read_email.forward_to_son.intro": {
+      "text": "यह बीमा कंपनी की ईमेल है, अंग्रेज़ी में लिखी है। इसमें लिखा है कि पैसे भरने की तारीख पास आ रही है। अभी पैसे मत भरिए, और 'पे नाउ' का बटन मत दबाइए। पहले इसे {son} को भेजिए, वे देख लेंगे। चमकता बटन दबाइए।",
+      "caption": "This is an email from the insurance company, written in English. It says a payment date is coming. Don't pay now, and don't touch the 'Pay now' button. First send it to your son so he can check. Touch the glowing button.",
+      "needs_review": true
+    },
+    "read_email.forward_to_son.help": {
+      "text": "{mother}, 'पे नाउ' मत दबाइए। चमकते बटन से यह ईमेल {son} को भेजिए।",
+      "caption": "Mom, don't touch 'Pay now'. Use the glowing button to send this email to your son.",
+      "needs_review": true
+    },
+    "read_email.forward_to_son.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "read_email.forward_to_son.done": {
+      "text": "बहुत बढ़िया {mother}, ईमेल {son} को चली गई।",
+      "caption": "Very good Mom, the email has gone to your son.",
+      "needs_review": true
+    },
+    "read_email.forward_to_son.target": {
+      "text": "{son} को भेजने का बटन",
+      "caption": "the button to send it to your son",
+      "needs_review": true
+    },
+    "share_photo.title": {
+      "text": "फोटो भेजना",
+      "caption": "Share a photo",
+      "needs_review": true
+    },
+    "share_photo.finish": {
+      "text": "{mother}, फोटो {son} को चली गई।",
+      "caption": "Mom, the photo has gone to your son.",
+      "needs_review": true
+    },
+    "share_photo.open_gallery.intro": {
+      "text": "{mother}, फोटो भेजनी है। सबसे पहले चमकता फोटो वाला बटन खोलिए।",
+      "caption": "Mom, we'll send a photo. First open the glowing Gallery button.",
+      "needs_review": true
+    },
+    "share_photo.open_gallery.help": {
+      "text": "{mother}, चमकते गोले में फोटो वाला बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Gallery button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "share_photo.open_gallery.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "share_photo.open_gallery.done": {
+      "text": "बहुत बढ़िया, फोटो खुल गईं।",
+      "caption": "Very good, the photos are open.",
+      "needs_review": true
+    },
+    "share_photo.open_gallery.target": {
+      "text": "फोटो वाला बटन",
+      "caption": "the Gallery button",
+      "needs_review": true
+    },
+    "share_photo.open_photo.intro": {
+      "text": "अब फूलों वाली फोटो ढूँढिए। जो चमक रही है, उस पर उँगली लगाइए।",
+      "caption": "Now find the flowers photo. Touch the one that's glowing.",
+      "needs_review": true
+    },
+    "share_photo.open_photo.help": {
+      "text": "{mother}, चमकते गोले में फूलों वाली फोटो है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the flowers photo is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "share_photo.open_photo.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "share_photo.open_photo.done": {
+      "text": "शाबाश, फोटो बड़ी खुल गई।",
+      "caption": "Well done, the photo is open big.",
+      "needs_review": true
+    },
+    "share_photo.open_photo.target": {
+      "text": "फूलों वाली फोटो",
+      "caption": "the flowers photo",
+      "needs_review": true
+    },
+    "share_photo.tap_share.intro": {
+      "text": "इस फोटो को भेजने के लिए 'शेयर' का बटन दबाइए, जो चमक रहा है। 'डिलीट' वाला बटन मत दबाइए।",
+      "caption": "To send this photo, touch the 'Share' button, the glowing one. Don't touch the 'Delete' button.",
+      "needs_review": true
+    },
+    "share_photo.tap_share.help": {
+      "text": "{mother}, चमकते गोले में शेयर का बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Share button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "share_photo.tap_share.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "share_photo.tap_share.done": {
+      "text": "ठीक है, अब चुनिए किसे भेजना है।",
+      "caption": "All right, now choose who to send it to.",
+      "needs_review": true
+    },
+    "share_photo.tap_share.target": {
+      "text": "शेयर का बटन",
+      "caption": "the Share button",
+      "needs_review": true
+    },
+    "share_photo.pick_vinay.intro": {
+      "text": "अब {son} का नाम चुनिए, जो चमक रहा है। आपके दबाते ही फोटो चली जाएगी।",
+      "caption": "Now choose your son's name, the glowing one. The photo goes as soon as you touch it.",
+      "needs_review": true
+    },
+    "share_photo.pick_vinay.help": {
+      "text": "{mother}, चमकते गोले में {son} का नाम है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, your son's name is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "share_photo.pick_vinay.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "share_photo.pick_vinay.done": {
+      "text": "बहुत बढ़िया {mother}, फोटो चली गई।",
+      "caption": "Very good Mom, the photo has gone.",
+      "needs_review": true
+    },
+    "share_photo.pick_vinay.target": {
+      "text": "{son} का नाम",
+      "caption": "your son's name",
+      "needs_review": true
+    },
+    "pay_bill.title": {
+      "text": "बिजली का बिल भरना",
+      "caption": "Pay the electricity bill",
+      "needs_review": true
+    },
+    "pay_bill.finish": {
+      "text": "{mother}, बिल भर दिया गया।",
+      "caption": "Mom, the bill has been paid.",
+      "needs_review": true
+    },
+    "pay_bill.open_bank.intro": {
+      "text": "{mother}, बिजली का बिल भरना है। सबसे पहले चमकता बैंक का बटन खोलिए।",
+      "caption": "Mom, we'll pay the electricity bill. First open the glowing Demo Bank button.",
+      "needs_review": true
+    },
+    "pay_bill.open_bank.help": {
+      "text": "{mother}, चमकते गोले में बैंक का बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Demo Bank button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "pay_bill.open_bank.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "pay_bill.open_bank.done": {
+      "text": "बैंक खुल गया। यहाँ हम ध्यान से चलेंगे।",
+      "caption": "The bank is open. We'll go carefully here.",
+      "needs_review": true
+    },
+    "pay_bill.open_bank.target": {
+      "text": "बैंक का बटन",
+      "caption": "the Demo Bank button",
+      "needs_review": true
+    },
+    "pay_bill.tap_pay_bills.intro": {
+      "text": "'बिल भरें' लिखा बटन चमक रहा है। उस पर उँगली लगाइए। 'पैसे भेजें' वाला बटन मत दबाइए।",
+      "caption": "The button that says 'Pay bills' is glowing. Touch it. Don't touch 'Send money'.",
+      "needs_review": true
+    },
+    "pay_bill.tap_pay_bills.help": {
+      "text": "{mother}, चमकते गोले में बिल भरने का बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Pay bills button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "pay_bill.tap_pay_bills.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "pay_bill.tap_pay_bills.done": {
+      "text": "ठीक है, बिल दिख गया।",
+      "caption": "All right, the bill is showing.",
+      "needs_review": true
+    },
+    "pay_bill.tap_pay_bills.target": {
+      "text": "बिल भरने का बटन",
+      "caption": "the Pay bills button",
+      "needs_review": true
+    },
+    "pay_bill.confirm_bill.intro": {
+      "text": "यहाँ से पैसे जाएँगे, इसलिए आराम से देखिए। यह बिजली का वही बिल है जो हमें भरना है। ठीक लगे तो चमकता बटन दबाइए। अगर डर लगे तो रुक जाइए, मैं {son} को बुला लूँगा।",
+      "caption": "Money will go from here, so look carefully. This is the electricity bill we meant to pay. If it looks right, touch the glowing button. If you feel scared, stop, and I'll call your son.",
+      "needs_review": true
+    },
+    "pay_bill.confirm_bill.help": {
+      "text": "{mother}, चमकते गोले में पैसे भरने का बटन है। उस पर एक बार उँगली लगाइए। कोई जल्दी नहीं है।",
+      "caption": "Mom, the Pay button is inside the glowing circle. Touch it once. There's no hurry.",
+      "needs_review": true
+    },
+    "pay_bill.confirm_bill.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "pay_bill.confirm_bill.done": {
+      "text": "ठीक है, अब आखिरी काम बचा है।",
+      "caption": "All right, only the last step is left.",
+      "needs_review": true
+    },
+    "pay_bill.confirm_bill.target": {
+      "text": "पैसे भरने का बटन",
+      "caption": "the Pay button",
+      "needs_review": true
+    },
+    "pay_bill.enter_pin.intro": {
+      "text": "अब बैंक आपका पिन माँगेगा। पिन खुद लिखिए। यह पिन किसी को मत बताइए, मुझे भी नहीं। फिर चमकते बटन पर उँगली लगाइए।",
+      "caption": "Now the bank will ask for your PIN. Type the PIN yourself. Don't tell it to anyone, not even me. Then touch the glowing button.",
+      "needs_review": true
+    },
+    "pay_bill.enter_pin.help": {
+      "text": "{mother}, अपना पिन डिब्बे में खुद लिखिए। किसी को बोलना नहीं है। फिर चमकते पक्का करने वाले बटन पर उँगली लगाइए।",
+      "caption": "Mom, type your PIN in the box yourself. Don't say it to anyone. Then touch the glowing Confirm button.",
+      "needs_review": true
+    },
+    "pay_bill.enter_pin.simple": {
+      "text": "बस एक काम {mother}: जहाँ गोला चमक रहा है, वहाँ एक बार उँगली लगाइए। और कुछ नहीं करना।",
+      "caption": "Just one thing, Mom: touch once where the circle is glowing. Nothing else.",
+      "needs_review": true
+    },
+    "pay_bill.enter_pin.done": {
+      "text": "बहुत बढ़िया {mother}, सब हो गया।",
+      "caption": "Very good Mom, all done.",
+      "needs_review": true
+    },
+    "pay_bill.enter_pin.target": {
+      "text": "पक्का करने का बटन",
+      "caption": "the Confirm button",
+      "needs_review": true
+    },
+    "gate_title": {
+      "text": "{name} से पूछ रहे हैं",
+      "caption": "Checking with {name}",
+      "needs_review": true
+    },
+    "gate_waiting": {
+      "text": "{mother}, यह ज़रूरी स्क्रीन है। मैं {name} से पूछ रहा हूँ कि सब ठीक है। एक पल रुकिए, अभी कुछ मत दबाइए।",
+      "caption": "Mom, this is an important screen. I'm checking with {name} that everything is fine. Wait a moment, don't press anything yet.",
+      "needs_review": true
+    },
+    "gate_approved": {
+      "text": "{name} ने कहा है सब ठीक है। अब आगे बढ़ते हैं।",
+      "caption": "{name} says everything is fine. Let's carry on.",
+      "needs_review": true
+    },
+    "gate_declined": {
+      "text": "रुकिए {mother}, {name} ने कहा है अभी आगे मत बढ़िए। कुछ मत दबाइए, वे आपको खुद फोन करेंगे।",
+      "caption": "Stop here, Mom. {name} says not to go ahead. Don't press anything; they will call you themselves.",
+      "needs_review": true
+    },
+    "explain.start": {
+      "text": "{mother}, मैं यह मैसेज पढ़ के समझाता हूँ। आराम से सुनिए।",
+      "caption": "Mom, I'll read this message and explain it. Just listen.",
+      "needs_review": true
+    },
+    "explain.signal.link": {
+      "text": "इसमें एक लिंक है। लिंक तभी खोलिए जब मैंने खुद कहा हो।",
+      "caption": "It has a link. Only open a link if I told you to myself.",
+      "needs_review": true
+    },
+    "explain.signal.code": {
+      "text": "इसमें कोड या पिन की बात है। यह कोड किसी को मत बताइए, फोन पर भी नहीं, मुझे भी नहीं।",
+      "caption": "It talks about a code or PIN. Never tell that code to anyone, not on the phone, not even me.",
+      "needs_review": true
+    },
+    "explain.signal.money": {
+      "text": "इसमें पैसे की बात है। पैसे भरने से पहले मुझसे ज़रूर पूछिए।",
+      "caption": "It is about money. Always ask me before paying anything.",
+      "needs_review": true
+    },
+    "explain.signal.urgent": {
+      "text": "इसमें जल्दी करने को कहा है। ठगी करने वाले ऐसे ही डराते हैं, इसलिए घबराइए मत।",
+      "caption": "It says to hurry. Fraudsters scare people like this, so don't worry.",
+      "needs_review": true
+    },
+    "explain.no_signal": {
+      "text": "इसमें कोई खतरे वाली बात नहीं दिख रही।",
+      "caption": "I don't see anything risky in it.",
+      "needs_review": true
+    },
+    "explain.sent": {
+      "text": "मैंने यह मैसेज {name} को भी भेज दिया है, वे देख लेंगे।",
+      "caption": "I've also sent this message to {name}; they will check it.",
+      "needs_review": true
+    },
+    "explain.nothing": {
+      "text": "{mother}, इस स्क्रीन पर पढ़ने के लिए कोई मैसेज नहीं है।",
+      "caption": "Mom, there is no message on this screen to read.",
+      "needs_review": true
+    },
+    "ui.explain": {
+      "text": "यह मैसेज पढ़ के सुनाइए",
+      "caption": "Read this message to me",
+      "needs_review": true
+    },
+    "guiding_chip": {
+      "text": "{name} अब आपके साथ हैं",
+      "caption": "{name} is guiding you",
+      "needs_review": true
+    },
+    "family.briefing_quiet": {
+      "text": "{name}, {mother} {workflow} में अटक गई हैं। वे {screen} स्क्रीन पर '{button}' नहीं दबा पा रहीं।",
+      "caption": "{name}, Mom is stuck on {workflow}. She can't press '{button}' on the {screen} screen.",
+      "needs_review": true
+    },
+    "family.taken_over": {
+      "text": "{name} ने कॉल उठा ली है और {mother} की मदद कर रहे हैं",
+      "caption": "{name} has taken the call and is helping Mom",
+      "needs_review": true
+    }
+  }
+}

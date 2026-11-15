@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeraBeta Helper</string>
+    <string name="service_label">MeraBeta Helper (shows where to tap)</string>
+    <string name="service_description">Looks at the screen so it can show a red ring around the button you need to press, and notices which button you pressed. It can never press anything for you.</string>
+</resources>

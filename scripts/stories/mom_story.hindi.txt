@@ -1,0 +1,15 @@
+# The Mom story, Hindi pack. Same shape as the Marwadi story.
+say बेटा यह मैसेज कैसे खोलूँ
+tap app_chat
+tap app_messages
+tap thread_college
+tap btn_back
+say Beta tu hi daba de
+say समझ नहीं आ रहा
+wait
+resume
+tap link_approval
+tap btn_approve
+say मेरे पास otp 482916 आया है
+type otp_field 482916
+tap btn_verify

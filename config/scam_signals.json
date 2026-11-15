@@ -1,0 +1,9 @@
+{
+  "_about": "Warning signs the 'Explain this message' helper looks for in the message on Mom's screen (REVIEW P2). Matched case-insensitively on the redacted text of the screen, as whole words or phrases. Data, not code: edit freely. Each signal speaks the pack line explain.signal.<name>.",
+  "signals": {
+    "link": ["http", "https", "www.", ".com", ".in", "click here", "tap here", "open the link", "link"],
+    "code": ["otp", "pin", "password", "cvv", "verification code", "one time password", "code"],
+    "money": ["pay", "payment", "rs", "rs.", "inr", "₹", "amount", "due", "premium", "bill", "refund", "lottery", "prize", "kyc"],
+    "urgent": ["urgent", "immediately", "today", "within 24 hours", "last date", "expire", "expires", "expired", "blocked", "suspended", "lapse", "avoid", "final notice"]
+  }
+}

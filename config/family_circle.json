@@ -1,0 +1,39 @@
+{
+  "contacts": [
+    {
+      "id": "vinay",
+      "name": "Vinay",
+      "role": "son",
+      "number": "+91-90000-00001",
+      "sim": {"answers": false, "ring_seconds": 5, "no_answer_line": "family.sim_in_lecture"}
+    },
+    {
+      "id": "neha",
+      "name": "Neha Didi",
+      "role": "elder_sister",
+      "number": "+91-90000-00002",
+      "sim": {"answers": true, "ring_seconds": 3, "no_answer_line": "family.sim_busy"}
+    },
+    {
+      "id": "rakesh",
+      "name": "Rakesh Mama",
+      "role": "other",
+      "number": "+91-90000-00003",
+      "sim": {"answers": true, "ring_seconds": 3, "no_answer_line": "family.sim_busy"}
+    },
+    {
+      "id": "sunita",
+      "name": "Sunita Bua",
+      "role": "other",
+      "number": "+91-90000-00004",
+      "sim": {"answers": true, "ring_seconds": 3, "no_answer_line": "family.sim_busy"}
+    },
+    {
+      "id": "amit",
+      "name": "Amit Chacha",
+      "role": "other",
+      "number": "+91-90000-00005",
+      "sim": {"answers": true, "ring_seconds": 3, "no_answer_line": "family.sim_busy"}
+    }
+  ]
+}

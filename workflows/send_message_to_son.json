@@ -1,0 +1,186 @@
+{
+  "workflow_id": "send_message_to_son",
+  "title_line": "send_message.title",
+  "finish_line": "send_message.finish",
+  "screens": {
+    "home": {
+      "id": "home",
+      "title": "Home",
+      "elements": [
+        {
+          "id": "app_phone",
+          "kind": "app_icon",
+          "label": "Phone",
+          "decoy": true
+        },
+        {
+          "id": "app_chat",
+          "kind": "app_icon",
+          "label": "Chatty"
+        },
+        {
+          "id": "app_messages",
+          "kind": "app_icon",
+          "label": "Messages",
+          "decoy": true
+        },
+        {
+          "id": "app_camera",
+          "kind": "app_icon",
+          "label": "Camera",
+          "decoy": true
+        },
+        {
+          "id": "app_mail",
+          "kind": "app_icon",
+          "label": "Mail",
+          "decoy": true
+        },
+        {
+          "id": "app_gallery",
+          "kind": "app_icon",
+          "label": "Gallery",
+          "decoy": true
+        },
+        {
+          "id": "app_bank",
+          "kind": "app_icon",
+          "label": "Demo Bank",
+          "decoy": true
+        },
+        {
+          "id": "app_clock",
+          "kind": "app_icon",
+          "label": "Clock",
+          "decoy": true
+        }
+      ]
+    },
+    "chat_list": {
+      "id": "chat_list",
+      "title": "Chatty",
+      "elements": [
+        {
+          "id": "chat_group",
+          "kind": "list_item",
+          "label": "Family group: Good morning everyone",
+          "decoy": true
+        },
+        {
+          "id": "chat_vinay",
+          "kind": "list_item",
+          "label": "Vinay: Mummy, did you have lunch?"
+        },
+        {
+          "id": "chat_neha",
+          "kind": "list_item",
+          "label": "Neha Didi: Call me tonight",
+          "decoy": true
+        },
+        {
+          "id": "chat_shop",
+          "kind": "list_item",
+          "label": "SYN-SHOP: Big sale today",
+          "decoy": true
+        }
+      ]
+    },
+    "chat_thread": {
+      "id": "chat_thread",
+      "title": "Vinay",
+      "elements": [
+        {
+          "id": "msg_in",
+          "kind": "text",
+          "label": "Mummy, did you have lunch?"
+        },
+        {
+          "id": "msg_field",
+          "kind": "input",
+          "label": "Type a message"
+        },
+        {
+          "id": "btn_send",
+          "kind": "button",
+          "label": "Send"
+        },
+        {
+          "id": "btn_attach",
+          "kind": "button",
+          "label": "Attach",
+          "decoy": true
+        },
+        {
+          "id": "btn_back",
+          "kind": "button",
+          "label": "Back",
+          "decoy": true
+        }
+      ]
+    }
+  },
+  "done_screen": {
+    "id": "done",
+    "title": "Message sent",
+    "elements": [
+      {
+        "id": "done_message",
+        "kind": "text",
+        "label": "Your message to Vinay was sent."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "open_chat",
+      "screen": "home",
+      "target": "app_chat",
+      "lines": {
+        "intro": "send_message.open_chat.intro",
+        "help": "send_message.open_chat.help",
+        "simple": "send_message.open_chat.simple",
+        "done": "send_message.open_chat.done",
+        "target": "send_message.open_chat.target"
+      }
+    },
+    {
+      "id": "open_vinay",
+      "screen": "chat_list",
+      "target": "chat_vinay",
+      "lines": {
+        "intro": "send_message.open_vinay.intro",
+        "help": "send_message.open_vinay.help",
+        "simple": "send_message.open_vinay.simple",
+        "done": "send_message.open_vinay.done",
+        "target": "send_message.open_vinay.target"
+      }
+    },
+    {
+      "id": "tap_box",
+      "screen": "chat_thread",
+      "target": "msg_field",
+      "lines": {
+        "intro": "send_message.tap_box.intro",
+        "help": "send_message.tap_box.help",
+        "simple": "send_message.tap_box.simple",
+        "done": "send_message.tap_box.done",
+        "target": "send_message.tap_box.target"
+      }
+    },
+    {
+      "id": "send",
+      "screen": "chat_thread",
+      "target": "btn_send",
+      "allow_taps": [
+        "msg_field"
+      ],
+      "lines": {
+        "intro": "send_message.send.intro",
+        "help": "send_message.send.help",
+        "simple": "send_message.send.simple",
+        "done": "send_message.send.done",
+        "target": "send_message.send.target"
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+/* =====================================================================================================
+   Design tokens, defined once. Everything else (stage, conversation, phones, panels) reads these.
+   System fonts only: the demo must work with no network.
+   ===================================================================================================== */
+:root {
+  /* ---- ink and paper (light surfaces: setup, record, phone apps) ---- */
+  --ink: #141a33;
+  --ink-soft: #5b6283;
+  --paper: #f3f4fa;
+  --card: #ffffff;
+  --line: #e2e5f0;
+
+  /* ---- brand and meaning ---- */
+  --accent: #4f46e5;        /* primary action */
+  --accent-2: #7c7bff;
+  --accent-ink: #2a2380;
+  --teal: #4f46e5;          /* kept under the old name used by older rules */
+  --blue: #2f3fb3;
+  --green: #17803d;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --amber: #c2570c;
+  --alert: #ff1f4b;         /* the pointer: red and white, always */
+  --danger: #ef4444;
+
+  /* ---- the cinematic stage (dark) ---- */
+  --stage-0: #060811;
+  --stage-1: #0c0f1f;
+  --stage-2: #141934;
+  --on-stage: #eef0ff;
+  --on-stage-soft: #aab0d3;
+  --on-stage-faint: #7b82aa;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.09);
+  --glass-line: rgba(255, 255, 255, 0.11);
+
+  /* ---- shape ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* ---- depth ---- */
+  --shadow-soft: 0 1px 2px rgba(20, 26, 51, 0.06), 0 8px 24px rgba(20, 26, 51, 0.08);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.4);
+  --shadow-phone: 0 50px 90px rgba(2, 4, 14, 0.65), 0 18px 36px rgba(2, 4, 14, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  /* ---- type scale ---- */
+  --fs-2xs: 11px;
+  --fs-xs: 12.5px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 26px;
+  --fs-2xl: 34px;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-1: 0.18s;
+  --dur-2: 0.35s;
+  --dur-3: 0.6s;
+
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f6f7fc 0%, #eceef7 100%);
+  background-attachment: fixed;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

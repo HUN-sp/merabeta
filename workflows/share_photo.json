@@ -1,0 +1,201 @@
+{
+  "workflow_id": "share_photo",
+  "title_line": "share_photo.title",
+  "finish_line": "share_photo.finish",
+  "screens": {
+    "home": {
+      "id": "home",
+      "title": "Home",
+      "elements": [
+        {
+          "id": "app_phone",
+          "kind": "app_icon",
+          "label": "Phone",
+          "decoy": true
+        },
+        {
+          "id": "app_chat",
+          "kind": "app_icon",
+          "label": "Chatty",
+          "decoy": true
+        },
+        {
+          "id": "app_messages",
+          "kind": "app_icon",
+          "label": "Messages",
+          "decoy": true
+        },
+        {
+          "id": "app_camera",
+          "kind": "app_icon",
+          "label": "Camera",
+          "decoy": true
+        },
+        {
+          "id": "app_mail",
+          "kind": "app_icon",
+          "label": "Mail",
+          "decoy": true
+        },
+        {
+          "id": "app_gallery",
+          "kind": "app_icon",
+          "label": "Gallery"
+        },
+        {
+          "id": "app_bank",
+          "kind": "app_icon",
+          "label": "Demo Bank",
+          "decoy": true
+        },
+        {
+          "id": "app_clock",
+          "kind": "app_icon",
+          "label": "Clock",
+          "decoy": true
+        }
+      ]
+    },
+    "gallery": {
+      "id": "gallery",
+      "title": "Gallery",
+      "elements": [
+        {
+          "id": "photo_garden",
+          "kind": "list_item",
+          "label": "Garden",
+          "decoy": true
+        },
+        {
+          "id": "photo_flowers",
+          "kind": "list_item",
+          "label": "Flowers"
+        },
+        {
+          "id": "photo_festival",
+          "kind": "list_item",
+          "label": "Festival lamps",
+          "decoy": true
+        },
+        {
+          "id": "photo_food",
+          "kind": "list_item",
+          "label": "Home cooking",
+          "decoy": true
+        }
+      ]
+    },
+    "photo_view": {
+      "id": "photo_view",
+      "title": "Flowers",
+      "elements": [
+        {
+          "id": "photo_big",
+          "kind": "text",
+          "label": "Flowers"
+        },
+        {
+          "id": "btn_share",
+          "kind": "button",
+          "label": "Share"
+        },
+        {
+          "id": "btn_delete",
+          "kind": "button",
+          "label": "Delete",
+          "decoy": true
+        },
+        {
+          "id": "btn_back",
+          "kind": "button",
+          "label": "Back",
+          "decoy": true
+        }
+      ]
+    },
+    "share_sheet": {
+      "id": "share_sheet",
+      "title": "Share to",
+      "elements": [
+        {
+          "id": "share_neha",
+          "kind": "list_item",
+          "label": "Neha Didi",
+          "decoy": true
+        },
+        {
+          "id": "share_vinay",
+          "kind": "list_item",
+          "label": "Vinay"
+        },
+        {
+          "id": "share_status",
+          "kind": "list_item",
+          "label": "Chatty status (everyone)",
+          "decoy": true
+        }
+      ]
+    }
+  },
+  "done_screen": {
+    "id": "done",
+    "title": "Photo sent",
+    "elements": [
+      {
+        "id": "done_message",
+        "kind": "text",
+        "label": "Your photo was sent to Vinay."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "open_gallery",
+      "screen": "home",
+      "target": "app_gallery",
+      "lines": {
+        "intro": "share_photo.open_gallery.intro",
+        "help": "share_photo.open_gallery.help",
+        "simple": "share_photo.open_gallery.simple",
+        "done": "share_photo.open_gallery.done",
+        "target": "share_photo.open_gallery.target"
+      }
+    },
+    {
+      "id": "open_photo",
+      "screen": "gallery",
+      "target": "photo_flowers",
+      "lines": {
+        "intro": "share_photo.open_photo.intro",
+        "help": "share_photo.open_photo.help",
+        "simple": "share_photo.open_photo.simple",
+        "done": "share_photo.open_photo.done",
+        "target": "share_photo.open_photo.target"
+      }
+    },
+    {
+      "id": "tap_share",
+      "screen": "photo_view",
+      "target": "btn_share",
+      "lines": {
+        "intro": "share_photo.tap_share.intro",
+        "help": "share_photo.tap_share.help",
+        "simple": "share_photo.tap_share.simple",
+        "done": "share_photo.tap_share.done",
+        "target": "share_photo.tap_share.target"
+      }
+    },
+    {
+      "id": "pick_vinay",
+      "screen": "share_sheet",
+      "target": "share_vinay",
+      "lines": {
+        "intro": "share_photo.pick_vinay.intro",
+        "help": "share_photo.pick_vinay.help",
+        "simple": "share_photo.pick_vinay.simple",
+        "done": "share_photo.pick_vinay.done",
+        "target": "share_photo.pick_vinay.target"
+      }
+    }
+  ]
+}

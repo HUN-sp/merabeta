@@ -1,0 +1,205 @@
+{
+  "workflow_id": "pay_bill",
+  "title_line": "pay_bill.title",
+  "finish_line": "pay_bill.finish",
+  "screens": {
+    "home": {
+      "id": "home",
+      "title": "Home",
+      "elements": [
+        {
+          "id": "app_phone",
+          "kind": "app_icon",
+          "label": "Phone",
+          "decoy": true
+        },
+        {
+          "id": "app_chat",
+          "kind": "app_icon",
+          "label": "Chatty",
+          "decoy": true
+        },
+        {
+          "id": "app_messages",
+          "kind": "app_icon",
+          "label": "Messages",
+          "decoy": true
+        },
+        {
+          "id": "app_camera",
+          "kind": "app_icon",
+          "label": "Camera",
+          "decoy": true
+        },
+        {
+          "id": "app_mail",
+          "kind": "app_icon",
+          "label": "Mail",
+          "decoy": true
+        },
+        {
+          "id": "app_gallery",
+          "kind": "app_icon",
+          "label": "Gallery",
+          "decoy": true
+        },
+        {
+          "id": "app_bank",
+          "kind": "app_icon",
+          "label": "Demo Bank"
+        },
+        {
+          "id": "app_clock",
+          "kind": "app_icon",
+          "label": "Clock",
+          "decoy": true
+        }
+      ]
+    },
+    "bank_home": {
+      "id": "bank_home",
+      "title": "Demo Bank",
+      "elements": [
+        {
+          "id": "bank_balance",
+          "kind": "text",
+          "label": "Savings balance: Rs 24,500 (demo)"
+        },
+        {
+          "id": "btn_send_money",
+          "kind": "button",
+          "label": "Send money",
+          "decoy": true
+        },
+        {
+          "id": "btn_pay_bills",
+          "kind": "button",
+          "label": "Pay bills"
+        },
+        {
+          "id": "btn_loans",
+          "kind": "button",
+          "label": "Loan offers",
+          "decoy": true
+        }
+      ]
+    },
+    "bill_details": {
+      "id": "bill_details",
+      "title": "Electricity bill",
+      "elements": [
+        {
+          "id": "bill_summary",
+          "kind": "text",
+          "label": "Electricity bill, Consumer SYN-ELEC-0001. Amount due Rs 1,240. Due date 10 Nov."
+        },
+        {
+          "id": "btn_pay_now",
+          "kind": "button",
+          "label": "Pay Rs 1,240"
+        },
+        {
+          "id": "btn_cancel",
+          "kind": "button",
+          "label": "Cancel",
+          "decoy": true
+        }
+      ]
+    },
+    "pin_screen": {
+      "id": "pin_screen",
+      "title": "Enter UPI PIN",
+      "elements": [
+        {
+          "id": "pin_notice",
+          "kind": "banner",
+          "label": "Demo Bank: enter your UPI PIN to pay Rs 1,240. Never share your PIN with anyone."
+        },
+        {
+          "id": "pin_field",
+          "kind": "input",
+          "label": "Enter PIN",
+          "secret": true
+        },
+        {
+          "id": "btn_confirm",
+          "kind": "button",
+          "label": "Confirm payment"
+        },
+        {
+          "id": "btn_forgot",
+          "kind": "button",
+          "label": "Forgot PIN",
+          "decoy": true
+        }
+      ]
+    }
+  },
+  "done_screen": {
+    "id": "done",
+    "title": "Bill paid",
+    "elements": [
+      {
+        "id": "done_message",
+        "kind": "text",
+        "label": "Electricity bill paid (demo). Thank you."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "open_bank",
+      "screen": "home",
+      "target": "app_bank",
+      "lines": {
+        "intro": "pay_bill.open_bank.intro",
+        "help": "pay_bill.open_bank.help",
+        "simple": "pay_bill.open_bank.simple",
+        "done": "pay_bill.open_bank.done",
+        "target": "pay_bill.open_bank.target"
+      }
+    },
+    {
+      "id": "tap_pay_bills",
+      "screen": "bank_home",
+      "target": "btn_pay_bills",
+      "lines": {
+        "intro": "pay_bill.tap_pay_bills.intro",
+        "help": "pay_bill.tap_pay_bills.help",
+        "simple": "pay_bill.tap_pay_bills.simple",
+        "done": "pay_bill.tap_pay_bills.done",
+        "target": "pay_bill.tap_pay_bills.target"
+      }
+    },
+    {
+      "id": "confirm_bill",
+      "screen": "bill_details",
+      "target": "btn_pay_now",
+      "high_risk": true,
+      "lines": {
+        "intro": "pay_bill.confirm_bill.intro",
+        "help": "pay_bill.confirm_bill.help",
+        "simple": "pay_bill.confirm_bill.simple",
+        "done": "pay_bill.confirm_bill.done",
+        "target": "pay_bill.confirm_bill.target"
+      }
+    },
+    {
+      "id": "enter_pin",
+      "screen": "pin_screen",
+      "target": "btn_confirm",
+      "allow_taps": [
+        "pin_field",
+        "pin_notice"
+      ],
+      "high_risk": true,
+      "lines": {
+        "intro": "pay_bill.enter_pin.intro",
+        "help": "pay_bill.enter_pin.help",
+        "simple": "pay_bill.enter_pin.simple",
+        "done": "pay_bill.enter_pin.done",
+        "target": "pay_bill.enter_pin.target"
+      }
+    }
+  ]
+}

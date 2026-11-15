@@ -1,0 +1,45 @@
+# --- secrets and private recordings ---
+.env
+.env.*
+!.env.example
+reference_voice*.wav
+*.wav
+!backend/tests/fixtures/*.wav
+inputs/
+
+# --- runtime data (speaker embedding, audio cache, setup, logs, benchmark results, demo recordings) ---
+# Everything under data/ is created at runtime and may contain a real voice or test transcripts.
+data/
+
+# --- dependencies and virtual environments ---
+node_modules/
+.venv/
+venv/
+
+# --- build output and caches ---
+dist/
+frontend/dist/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+*.log
+
+# --- test output ---
+.playwright/
+test-results/
+playwright-report/
+
+# --- Android helper build output (normally outside the repo) ---
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.apk
+
+# --- editor / OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

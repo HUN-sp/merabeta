@@ -1,0 +1,167 @@
+{
+  "workflow_id": "read_email",
+  "title_line": "read_email.title",
+  "finish_line": "read_email.finish",
+  "screens": {
+    "home": {
+      "id": "home",
+      "title": "Home",
+      "elements": [
+        {
+          "id": "app_phone",
+          "kind": "app_icon",
+          "label": "Phone",
+          "decoy": true
+        },
+        {
+          "id": "app_chat",
+          "kind": "app_icon",
+          "label": "Chatty",
+          "decoy": true
+        },
+        {
+          "id": "app_messages",
+          "kind": "app_icon",
+          "label": "Messages",
+          "decoy": true
+        },
+        {
+          "id": "app_camera",
+          "kind": "app_icon",
+          "label": "Camera",
+          "decoy": true
+        },
+        {
+          "id": "app_mail",
+          "kind": "app_icon",
+          "label": "Mail"
+        },
+        {
+          "id": "app_gallery",
+          "kind": "app_icon",
+          "label": "Gallery",
+          "decoy": true
+        },
+        {
+          "id": "app_bank",
+          "kind": "app_icon",
+          "label": "Demo Bank",
+          "decoy": true
+        },
+        {
+          "id": "app_clock",
+          "kind": "app_icon",
+          "label": "Clock",
+          "decoy": true
+        }
+      ]
+    },
+    "inbox": {
+      "id": "inbox",
+      "title": "Inbox",
+      "elements": [
+        {
+          "id": "email_offer",
+          "kind": "list_item",
+          "label": "SYN-SHOP: 70% off festival sale",
+          "decoy": true
+        },
+        {
+          "id": "email_insurance",
+          "kind": "list_item",
+          "label": "SYN-INSURE: Premium due reminder, Policy SYN-LIC-884210"
+        },
+        {
+          "id": "email_news",
+          "kind": "list_item",
+          "label": "SYN-NEWS: Your weekly newsletter",
+          "decoy": true
+        },
+        {
+          "id": "email_bank",
+          "kind": "list_item",
+          "label": "SYN-BANK: Your statement is ready",
+          "decoy": true
+        }
+      ]
+    },
+    "email_view": {
+      "id": "email_view",
+      "title": "Premium due reminder",
+      "elements": [
+        {
+          "id": "email_body",
+          "kind": "text",
+          "label": "Dear Policyholder, your premium of Rs 4,800 for Policy SYN-LIC-884210 is due on 15 Nov. To avoid a lapse in cover, please pay before the due date. You may pay online using the button below, or contact your family representative."
+        },
+        {
+          "id": "btn_pay",
+          "kind": "button",
+          "label": "Pay now",
+          "decoy": true
+        },
+        {
+          "id": "btn_forward",
+          "kind": "button",
+          "label": "Send to Vinay to check"
+        },
+        {
+          "id": "btn_back",
+          "kind": "button",
+          "label": "Back",
+          "decoy": true
+        }
+      ]
+    }
+  },
+  "done_screen": {
+    "id": "done",
+    "title": "Email sent",
+    "elements": [
+      {
+        "id": "done_message",
+        "kind": "text",
+        "label": "The email was sent to Vinay to check."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "open_mail",
+      "screen": "home",
+      "target": "app_mail",
+      "lines": {
+        "intro": "read_email.open_mail.intro",
+        "help": "read_email.open_mail.help",
+        "simple": "read_email.open_mail.simple",
+        "done": "read_email.open_mail.done",
+        "target": "read_email.open_mail.target"
+      }
+    },
+    {
+      "id": "open_email",
+      "screen": "inbox",
+      "target": "email_insurance",
+      "lines": {
+        "intro": "read_email.open_email.intro",
+        "help": "read_email.open_email.help",
+        "simple": "read_email.open_email.simple",
+        "done": "read_email.open_email.done",
+        "target": "read_email.open_email.target"
+      }
+    },
+    {
+      "id": "forward_to_son",
+      "screen": "email_view",
+      "target": "btn_forward",
+      "high_risk": true,
+      "lines": {
+        "intro": "read_email.forward_to_son.intro",
+        "help": "read_email.forward_to_son.help",
+        "simple": "read_email.forward_to_son.simple",
+        "done": "read_email.forward_to_son.done",
+        "target": "read_email.forward_to_son.target"
+      }
+    }
+  ]
+}

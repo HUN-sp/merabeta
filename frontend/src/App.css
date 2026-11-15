@@ -1,0 +1,282 @@
+/* =====================================================================================================
+   The simulated phone: frame, status and navigation bars, screen layers, touch ripple, pointer, calm overlays.
+   (App screens and colour themes live in apps.css.)
+   ===================================================================================================== */
+
+.phone-host {
+  flex: 0 0 auto;
+  width: 420px;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-scale {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* ---------- the device (Mom's phone and the family phones share one frame) ---------- */
+.phone, .fp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  padding: 12px;
+  border-radius: 56px;
+  background: linear-gradient(150deg, #42475f 0%, #181a24 36%, #0b0c12 100%);
+  box-shadow: var(--shadow-phone), inset 0 0 0 1.5px #646a8c, inset 0 0 0 4px #07080d;
+}
+/* side keys: power on the right, volume on the left */
+.phone::before, .fp::before {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 190px;
+  width: 4px;
+  height: 84px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #2a2e3d, #565c78);
+}
+.phone::after, .fp::after {
+  content: '';
+  position: absolute;
+  left: -3.5px;
+  top: 150px;
+  width: 4px;
+  height: 56px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(270deg, #2a2e3d, #565c78);
+  box-shadow: 0 72px 0 #2f3345;
+}
+
+.phone-camera, .fp-camera {
+  position: absolute;
+  left: 50%;
+  top: 25px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #1d2338 0 18%, #05060b 55%);
+  box-shadow: 0 0 0 2px #0c0e16;
+  z-index: 40;
+}
+
+.screen {
+  position: relative;
+  width: 368px;
+  height: 766px;
+  border-radius: 44px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  isolation: isolate;
+}
+/* a faint sheen over the glass; it never takes a touch */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+  z-index: 60;
+}
+
+.statusbar {
+  flex: 0 0 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 5;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.status-icons { display: inline-flex; gap: 6px; align-items: center; }
+.battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1.6px solid currentColor;
+  border-radius: 3.5px;
+  padding: 1.5px;
+  display: inline-block;
+  opacity: 0.92;
+}
+.battery i { display: block; height: 100%; border-radius: 1.5px; background: currentColor; }
+.battery::after { content: ''; position: absolute; right: -4px; top: 2.5px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; }
+.battery-pct { font-size: 11.5px; font-weight: 600; margin-left: -1px; }
+
+.screen-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+/* ---------- screen layers: the new screen opens over the old one ---------- */
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.layer-current { z-index: 1; }
+.layer-leaving { z-index: 0; pointer-events: none; }
+
+.layer-current[data-dir='none'] { animation: screen-fade 0.4s var(--ease-out) both; }
+.layer-current[data-dir='open'] { transform-origin: var(--ox) var(--oy); animation: app-open 0.46s var(--ease-out) both; }
+.layer-current[data-dir='push'] { animation: push-in 0.36s var(--ease-out) both; }
+.layer-current[data-dir='back'] { animation: back-in 0.4s var(--ease-out) both; }
+.layer-leaving[data-dir='open'] { animation: ghost-dim 0.46s var(--ease-soft) both; }
+.layer-leaving[data-dir='push'] { animation: push-out 0.36s var(--ease-soft) both; }
+.layer-leaving[data-dir='back'] { z-index: 2; transform-origin: 50% 60%; animation: back-out 0.4s var(--ease-soft) both; }
+
+@keyframes screen-fade { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes app-open {
+  from { transform: scale(0.14); opacity: 0; border-radius: 44px; }
+  30% { opacity: 1; }
+  to { transform: none; opacity: 1; border-radius: 0; }
+}
+@keyframes ghost-dim { to { transform: scale(0.94); opacity: 0.5; } }
+@keyframes push-in { from { transform: translateX(38px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes push-out { to { transform: translateX(-22px); opacity: 0.2; } }
+@keyframes back-in { from { transform: scale(0.95); opacity: 0.55; } to { transform: none; opacity: 1; } }
+@keyframes back-out { to { transform: scale(0.86); opacity: 0; border-radius: 40px; } }
+
+.navbar {
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 5;
+  transition: background-color 0.35s ease;
+}
+.nav-pill { width: 124px; height: 5px; border-radius: 3px; display: block; opacity: 0.75; }
+
+[data-el] { cursor: pointer; }
+[data-el]:active { filter: brightness(0.94); }
+
+/* ---------- touch ripple (visual feedback only) ---------- */
+.ripple-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.ripple {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 10%, rgba(120, 124, 255, 0.34) 11% 58%, rgba(120, 124, 255, 0) 62%);
+  transform: scale(0.1);
+  opacity: 1;
+  animation: ripple 0.7s var(--ease-out) forwards;
+}
+@keyframes ripple { to { transform: scale(2.3); opacity: 0; } }
+
+/* ---------- pointer: high-contrast ring + arrow (red and white, never takes a touch) ---------- */
+.pointer-layer { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+
+.ring {
+  position: absolute;
+  border: 7px solid var(--alert);
+  border-radius: var(--ring-r, 28px);
+  box-shadow: 0 0 0 4px #fff, inset 0 0 0 4px #fff, 0 0 24px 6px rgba(255, 31, 75, 0.55);
+  transition: left 0.5s var(--ease-out), top 0.5s var(--ease-out), width 0.5s var(--ease-out), height 0.5s var(--ease-out), border-width 0.4s ease, border-radius 0.4s ease;
+  animation: ring-in 0.5s var(--ease-out) 0.2s both, ring-pulse 1.5s ease-in-out 0.7s infinite;
+}
+/* soft sonar rings that spread out from the target */
+.ring::before, .ring::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 3px solid rgba(255, 31, 75, 0.6);
+  opacity: 0;
+  animation: ring-echo 2.4s ease-out 0.9s infinite;
+}
+.ring::after { animation-delay: 2.1s; }
+.ring-large { border-width: 10px; box-shadow: 0 0 0 5px #fff, inset 0 0 0 5px #fff, 0 0 32px 10px rgba(255, 31, 75, 0.6); animation-duration: 0.5s, 1.25s; }
+.ring-xlarge { border-width: 13px; box-shadow: 0 0 0 6px #fff, inset 0 0 0 6px #fff, 0 0 42px 14px rgba(255, 31, 75, 0.65); animation-duration: 0.5s, 1s; }
+.ring-reason-wrong_tap { animation: ring-flash 0.7s ease-out, ring-pulse 1.2s ease-in-out 0.7s infinite; }
+
+@keyframes ring-in { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes ring-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes ring-flash { 0% { background: rgba(255, 31, 75, 0.35); } 100% { background: rgba(255, 31, 75, 0); } }
+@keyframes ring-echo { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.32); opacity: 0; } }
+
+.arrow { position: absolute; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); transition: left 0.5s var(--ease-out), top 0.5s var(--ease-out); animation: arrow-in 0.45s var(--ease-out) 0.3s both; }
+.arrow-up { animation: arrow-in 0.45s var(--ease-out) 0.3s both, bob-up 1s ease-in-out 0.8s infinite; }
+.arrow-down { animation: arrow-in 0.45s var(--ease-out) 0.3s both, bob-down 1s ease-in-out 0.8s infinite; }
+.arrow-left { animation: arrow-in 0.45s var(--ease-out) 0.3s both, bob-left 1s ease-in-out 0.8s infinite; }
+.arrow-right { animation: arrow-in 0.45s var(--ease-out) 0.3s both, bob-right 1s ease-in-out 0.8s infinite; }
+@keyframes bob-left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-9px); } }
+@keyframes bob-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
+@keyframes arrow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bob-up { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes bob-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+
+/* ---------- calm overlays (freeze, connection): they cover the screen and swallow every touch ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 34px;
+  text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(234, 238, 255, 0.93) 55%, rgba(222, 229, 255, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  animation: overlay-in 0.6s var(--ease-out);
+}
+.overlay h2 { margin: 0; font-size: 34px; line-height: 1.22; color: #1b2250; letter-spacing: -0.01em; }
+.overlay p { margin: 0; font-size: 22px; line-height: 1.45; color: #3a4166; max-width: 300px; }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+
+.breathing { position: relative; width: 124px; height: 124px; margin-bottom: 6px; animation: breathe 4.5s ease-in-out infinite; }
+.breathing svg { position: relative; filter: drop-shadow(0 10px 18px rgba(40, 50, 140, 0.28)); }
+.halo { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(79, 70, 229, 0.32); animation: halo 3.8s ease-out infinite; }
+.halo-2 { animation-delay: 1.9s; }
+.freeze-caller .halo { border-color: rgba(16, 185, 129, 0.45); }
+.freeze-avatar { position: relative; display: grid; place-items: center; width: 124px; height: 124px; border-radius: 50%; color: #fff; font-size: 54px; font-weight: 700; box-shadow: 0 10px 22px rgba(40, 50, 140, 0.3), 0 0 0 5px #fff; }
+.freeze-name { font-size: 22px; font-weight: 700; color: #0f766e; margin-top: -4px; }
+@keyframes halo { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes breathe { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.04); } }
+
+.freeze-phase { display: flex; gap: 10px; margin-top: 8px; }
+.freeze-phase i { width: 9px; height: 9px; border-radius: 50%; background: #c8cff0; transition: background 0.5s, transform 0.5s; }
+.freeze-phase i.on { background: #4f46e5; transform: scale(1.25); }
+
+.spinner {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 7px solid #dfe3fb; border-top-color: #4338ca;
+  animation: spin 1.3s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring::before, .ring::after { display: none; }
+}
+
+/* ---- child-started tasks (REVIEW P1 #5) ---- */
+.task-notice {
+  position: absolute; left: 12px; right: 12px; top: 40px; z-index: 30; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96); color: #151a3a; box-shadow: 0 14px 34px rgba(10, 14, 40, 0.35);
+  animation: notice-in 0.5s var(--ease-out) both;
+}
+.task-notice-avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: #fff; font-weight: 700; font-size: 20px; background: linear-gradient(145deg, #7c6cff, #4b3fd6); }
+.task-notice-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.task-notice-text b { font-size: 17px; }
+.task-notice-text small { font-size: 15px; color: #4a5070; }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.gate-spinner { margin-top: 10px; }
+.phase-declined .breathing { filter: hue-rotate(140deg); }
+/* ?mom_text=family: family language big, English small underneath (REVIEW P2) */
+.overlay .overlay-en { display: block; margin-top: 6px; font-size: 0.6em; font-weight: 500; color: #5b6390; }

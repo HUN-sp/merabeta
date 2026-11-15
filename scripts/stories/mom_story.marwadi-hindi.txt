@@ -1,0 +1,22 @@
+# The Mom story, Marwadi-Hindi pack.
+# Commands: say <text> | tap <element_id|none> | type <element_id> <value> | hesitate | resume | wait
+# Step 1: open Messages
+say बेटा यो मैसेज कैसे खोलूँ
+tap app_chat
+tap app_messages
+# Step 2: open the college SMS
+tap thread_college
+# Step 3: tap the link. Mom struggles: wrong tap, asks the AI to do it, then is scared.
+tap btn_back
+say Beta tu hi daba de
+say समझ कोनी आवे
+# Score is now 3 -> freeze -> Vinay misses the call -> WhatsApp packet -> Neha connects
+wait
+resume
+tap link_approval
+# Step 4
+tap btn_approve
+# Step 5: the OTP screen. She reads the code out loud by mistake (it must be redacted everywhere).
+say मेरे पास otp 482916 आयो है
+type otp_field 482916
+tap btn_verify
