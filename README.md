@@ -2,6 +2,8 @@
 
 **A voice helper that guides an elderly parent through a phone task in their child's own cloned voice. It never taps anything for them, and it calls the family when they get stuck.**
 
+**[Read the one-page solution pitch →](PITCH.md)**
+
 Many Indian parents in their late 50s are capable but were never taught smartphone UI. They get stuck on one-off tasks: a college approval link in an SMS, an OTP, an English insurance email, a bill payment. Today the fix is a video call where the child says "tap the green icon… now the blue link…". MeraBeta automates that call, without handing control of the phone to an AI.
 
 > **Prototype.** The demo runs on a **simulated Android phone in the browser**. The family phone calls and WhatsApp messages are **simulated** too, on synthetic numbers (`+91-90000-0000x`). Speech recognition (Gnani), the cloned voice (Gnani) and the language model (Groq) are **real** when live mode is on.
